@@ -1,8 +1,7 @@
-from unfold.forms import UserChangeForm
-from unfold.widgets import UnfoldAdminPasswordWidget
-
 from django import forms
 from django.contrib.auth.forms import ReadOnlyPasswordHashField
+from unfold.forms import UserChangeForm
+from unfold.widgets import UnfoldAdminPasswordWidget
 
 from apps.auths.models import CustomUser
 

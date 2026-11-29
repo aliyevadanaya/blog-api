@@ -1,14 +1,13 @@
-from unfold.admin import ModelAdmin
-from unfold.contrib.filters.admin import BooleanRadioFilter
-from unfold.decorators import display
-from unfold.forms import AdminPasswordChangeForm
-
 from django.contrib import admin
 from django.contrib.auth.admin import GroupAdmin as BaseGroupAdmin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.models import Group
 from django.db.models import Count, QuerySet
 from django.http import HttpRequest
+from unfold.admin import ModelAdmin
+from unfold.contrib.filters.admin import BooleanRadioFilter
+from unfold.decorators import display
+from unfold.forms import AdminPasswordChangeForm
 
 from apps.auths.forms import CustomUserChangeForm, CustomUserCreationForm
 from apps.auths.models import CustomUser
@@ -140,4 +139,3 @@ admin.site.unregister(Group)
 class GroupAdmin(BaseGroupAdmin, ModelAdmin):
     """Use Unfold for the built-in groups admin."""
 
-    pass

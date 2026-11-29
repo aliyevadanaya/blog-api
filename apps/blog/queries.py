@@ -1,7 +1,6 @@
 from datetime import date, timedelta
 from typing import Any
 
-from apps.blog.models import Category, Comment, Post, Tag
 from django.contrib.auth import get_user_model
 from django.db.models import (
     Avg,
@@ -23,6 +22,8 @@ from django.db.models.functions import Coalesce, Concat, TruncMonth
 from django.db.models.query import QuerySet
 from django.utils import timezone
 from django.utils.text import slugify
+
+from apps.blog.models import Category, Comment, Post, Tag
 
 NEWEST_POSTS_LIMIT = 5
 PAGE_SIZE = 10

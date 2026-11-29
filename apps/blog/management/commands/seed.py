@@ -3,14 +3,15 @@ import time
 from datetime import timedelta
 from typing import Any
 
-from apps.auths.models import CustomUser
-from apps.blog.models import Category, Comment, Post, Tag
 from django.contrib.auth.hashers import make_password
 from django.core.management.base import BaseCommand, CommandError, CommandParser
 from django.db import transaction
 from django.utils import timezone
 from django.utils.text import slugify
 from faker import Faker
+
+from apps.auths.models import CustomUser
+from apps.blog.models import Category, Comment, Post, Tag
 
 DEFAULT_USERS = 20
 DEFAULT_POSTS = 100
