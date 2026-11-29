@@ -6,6 +6,8 @@ from apps.blog.models import Comment
 
 @shared_task
 def send_new_comment_email(comment_id: int) -> None:
+    """Send an email notification to the post author about a new comment."""
+    
     comment = (
         Comment.objects.select_related("author", "post__author")
         .get(pk=comment_id)

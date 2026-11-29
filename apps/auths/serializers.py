@@ -6,6 +6,8 @@ User = get_user_model()
 
 
 class RegisterSerializer(serializers.ModelSerializer):
+    """Validate registration data and create users with hashed passwords."""
+    
     password = serializers.CharField(write_only=True, required=True)
 
     class Meta:
@@ -45,6 +47,8 @@ class RegisterSerializer(serializers.ModelSerializer):
 
 
 class LoginSerializer(serializers.Serializer):
+    """Authenticate users using their email address and password."""
+    
     email = serializers.CharField()
     password = serializers.CharField(write_only=True)
 
@@ -68,6 +72,8 @@ class LoginSerializer(serializers.Serializer):
 
 
 class UserProfileSerializer(serializers.ModelSerializer):
+    """Serialize user profile information and control editable fields."""
+    
     class Meta:
         model = User
         fields = (
