@@ -1,0 +1,374 @@
+{
+  "info": {
+    "name": "Blog API - Homework 4",
+    "description": "Postman collection containing all 14 required endpoints from Homework 4. Set baseUrl if needed. Register or log in, then use the saved accessToken for authenticated requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    },
+    {
+      "key": "postId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auths/v1/users/register",
+        "description": "Everyone. Use a unique email address.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"emily.johnson@example.com\",\n  \"password\": \"ChangeMe123!@#\",\n  \"first_name\": \"Emily\",\n  \"last_name\": \"Johnson\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auths/v1/users/login",
+        "description": "Everyone. Saves X-Access-Token and X-Refresh-Token response headers automatically.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"emily.johnson@example.com\",\n  \"password\": \"ChangeMe123!@#\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const access = pm.response.headers.get(\"X-Access-Token\");",
+              "const refresh = pm.response.headers.get(\"X-Refresh-Token\");",
+              "if (access) pm.collectionVariables.set(\"accessToken\", access);",
+              "if (refresh) pm.collectionVariables.set(\"refreshToken\", refresh);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refresh access token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auths/v1/token/refresh",
+        "description": "Everyone. Saves the new X-Access-Token response header.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh\": \"{{refreshToken}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const access = pm.response.headers.get(\"X-Access-Token\");",
+              "const refresh = pm.response.headers.get(\"X-Refresh-Token\");",
+              "if (access) pm.collectionVariables.set(\"accessToken\", access);",
+              "if (refresh) pm.collectionVariables.set(\"refreshToken\", refresh);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get my profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auths/v1/users/me",
+        "description": "Requires access token.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update my profile",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auths/v1/users/me",
+        "description": "Requires access token. Only first_name and last_name are changed.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"Emily\",\n  \"last_name\": \"Johnson\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "List categories",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/blog/v1/categories",
+        "description": "Public. Categories sorted A-Z."
+      }
+    },
+    {
+      "name": "List tags",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/blog/v1/tags",
+        "description": "Public. Tags sorted A-Z."
+      }
+    },
+    {
+      "name": "List published posts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/blog/v1/posts",
+        "description": "Public. Published posts, newest first, 10 per page."
+      }
+    },
+    {
+      "name": "Create post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/blog/v1/posts",
+        "description": "Requires access token. Do not send author or slug.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"My first API post\",\n  \"body\": \"Text of the post.\",\n  \"category\": 2,\n  \"tags\": [\n    1,\n    5\n  ],\n  \"status\": \"draft\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Get post by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/blog/v1/posts/{{postId}}",
+        "description": "Public for published posts; a draft is visible only to its author."
+      }
+    },
+    {
+      "name": "Update post",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/blog/v1/posts/{{postId}}",
+        "description": "Requires access token and must be the post author. Slug remains unchanged.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated API post\",\n  \"body\": \"Updated text.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Delete post",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/blog/v1/posts/{{postId}}",
+        "description": "Requires access token; post author or staff. Expected response: 204.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "List comments for post",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/blog/v1/posts/{{postId}}/comments",
+        "description": "Public for published posts. Oldest first."
+      }
+    },
+    {
+      "name": "Create comment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/blog/v1/posts/{{postId}}/comments",
+        "description": "Requires access token. Server sets the comment author.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"body\": \"Great post!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

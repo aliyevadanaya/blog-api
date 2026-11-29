@@ -1,13 +1,13 @@
 from datetime import date, timedelta
 
-from apps.blog import queries as query_functions
-from apps.blog.models import Category, Comment, Post, Tag
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError, CommandParser
 from django.db import connection, models
 from django.db.models.query import QuerySet
 from django.test.utils import CaptureQueriesContext
 
+from apps.blog import queries as query_functions
+from apps.blog.models import Category, Comment, Post, Tag
 
 QUERIES = {
     1: "categories_by_name",

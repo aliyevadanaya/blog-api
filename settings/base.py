@@ -1,3 +1,4 @@
+from datetime import timedelta
 from pathlib import Path
 
 from django.urls import reverse_lazy
@@ -25,6 +26,8 @@ DJANGO_AND_THIRD_PARTY_APPS = [
     'django.contrib.staticfiles',
     'unfold.contrib.filters',
     'unfold.contrib.forms',
+    'rest_framework',
+    'rest_framework_simplejwt'
 ]
 
 PROJECT_APPS = [
@@ -165,6 +168,41 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+ACCESS_TOKEN_LIFETIME_MINUTES = 15
+REFRESH_TOKEN_LIFETIME_DAYS = 1
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(
+        minutes=ACCESS_TOKEN_LIFETIME_MINUTES
+    ),
+    "REFRESH_TOKEN_LIFETIME_DAYS": timedelta(
+        days=REFRESH_TOKEN_LIFETIME_DAYS
+    ),
+    "AUTH_HEADER_TYPES": ("Bearer",)
+}
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+}
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": REDIS_URL,
+    },
+}
+
+CELERY_BROKER_URL = REDIS_URL
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TASK_SERIALIZER = "json"
+CELERY_RESULT_SERIALIZER = "json"
+
+DEFAULT_FROM_EMAIL = "noreply@blog.local"
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
