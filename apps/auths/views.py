@@ -17,6 +17,8 @@ from apps.auths.serializers import (
 
 
 class UserViewSet(viewsets.ViewSet):
+    """Handle user registration, login and profile operations."""
+    
     serializer_class = UserProfileSerializer
 
     def get_permissions(self):
@@ -89,6 +91,8 @@ class UserViewSet(viewsets.ViewSet):
 
 
 class TokenRefreshHeaderView(TokenRefreshView):
+    """Refresh JWT access tokens and return them in response headers."""
+    
     permission_classes = [AllowAny]
 
     def post(self, request, *args, **kwargs):

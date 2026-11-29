@@ -53,6 +53,8 @@ def generate_unique_post_slug(title: str) -> str:
 
 
 class CategoryViewSet(viewsets.ViewSet):
+    """Provide a cached list of available categories."""
+    
     permission_classes = [AllowAny]
 
     def list(self, request):
@@ -67,6 +69,8 @@ class CategoryViewSet(viewsets.ViewSet):
 
 
 class TagViewSet(viewsets.ViewSet):
+    """Provide a cached list of available tags."""
+    
     permission_classes = [AllowAny]
 
     def list(self, request):
@@ -81,10 +85,14 @@ class TagViewSet(viewsets.ViewSet):
 
 
 class PostsPagination(PageNumberPagination):
+    """Configure pagination for post list responses."""
+    
     page_size = POSTS_PAGE_SIZE
 
 
 class PostViewSet(viewsets.ViewSet):
+    """Handle post operations and nested comment endpoints."""
+    
     pagination_class = PostsPagination
 
     def get_permissions(self):
